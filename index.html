@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart's Secret - Sweety</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&family=Orbitron:wght@500&display=swap');
+
+        body {
+            background-color: #e3f2fd;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Pyidaungsu', sans-serif;
+            overflow: hidden;
+        }
+
+        /* ရင်ခုန်သံလှိုင်း (Heartbeat Wave) Animation */
+        .wave-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 0;
+        }
+
+        .wave {
+            position: absolute;
+            border: 2px solid #90caf9;
+            border-radius: 50%;
+            animation: pulse 3s infinite;
+            opacity: 0;
+        }
+
+        @keyframes pulse {
+            0% { width: 100px; height: 100px; opacity: 0.8; }
+            100% { width: 600px; height: 600px; opacity: 0; }
+        }
+
+        /* Password Box Design */
+        .vault-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 3px solid #64b5f6;
+            text-align: center;
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+            transition: 0.5s;
+        }
+
+        .vault-card h2 { color: #1976d2; font-size: 18px; margin-bottom: 20px; }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 15px;
+            border: 2px solid #bbdefb;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+            outline: none;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        button {
+            background: #64b5f6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(100, 181, 246, 0.4);
+        }
+
+        /* Secret Message Styling (Hidden initially) */
+        #secretContent {
+            display: none;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter {
+            text-align: justify;
+            line-height: 1.8;
+            color: #0d47a1;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .blue-heart { color: #1e88e5; font-size: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="wave-container">
+        <div class="wave" style="animation-delay: 0s;"></div>
+        <div class="wave" style="animation-delay: 1s;"></div>
+        <div class="wave" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="vault-card" id="mainCard">
+        <div id="lockSection">
+            <div class="blue-heart">💙</div>
+            <h2>မောင့်ရဲ့နှလုံးသားတံခါးကို ဖွင့်ပါ</h2>
+            <p style="font-size: 12px; color: #90caf9;">Secret Date (D.M.YYYY)</p>
+            <input type="text" id="passInput" placeholder="အမှတ်တရနေ့စွဲ ရိုက်ပါ">
+            <br>
+            <button onclick="unlock()">Unlock Heart</button>
+        </div>
+
+        <div id="secretContent">
+            <h2 style="font-size: 22px;">Happy Anniversary, Sweety 💙</h2>
+            <div class="letter">
+                သည်းသည်းရေ... <br><br>
+                ဒီကနေ့ဟာ မောင်တို့လက်တွဲခဲ့တာ <span style="color:#1e88e5;">၃ နှစ်နဲ့ ၂ လ</span> ပြည့်တဲ့နေ့လေးပေါ့။ <br><br>
+                ခနခန ရန်ဖြစ်နေရပေမယ့်လည်း မောင့်အပေါ် စိတ်မပျက်ဘဲ အမြဲတမ်း နားလည်မှုတွေနဲ့ ချစ်ပေးလို့ တကယ်ကို ကျေးဇူးတင်ပါတယ်နော်။ <br><br>
+                ဒီထက်မကတဲ့ နောင်နှစ်ပေါင်းများစွာကိုလည်း သည်းသည်းနဲ့အတူ လက်တွဲသွားချင်ပါတယ်။ မောင် သည်းသည်းကို အရမ်းချစ်တယ်နော်။ 💙
+            </div>
+            <p style="margin-top:20px; font-weight: 900; color: #1976d2;">- မောင် -</p>
+        </div>
+    </div>
+
+    <script>
+        function unlock() {
+            const pass = document.getElementById('passInput').value;
+            // Password က 4.12.2022
+            if (pass === "4.12.2022") {
+                document.getElementById('lockSection').style.display = 'none';
+                document.getElementById('secretContent').style.display = 'block';
+                document.getElementById('mainCard').style.borderColor = '#1e88e5';
+                document.getElementById('mainCard').style.boxShadow = '0 0 50px rgba(30, 136, 229, 0.4)';
+            } else {
+                alert("နေ့စွဲလေး မှားနေတယ်ထင်တယ် သည်းသည်းရဲ့ 💙");
+            }
+        }
+    </script>
+</body>
+</html>
+
